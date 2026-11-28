@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/kad-products/at-proto-mom-test/compare/v1.3.2...v1.4.0) (2026-11-28)
+
+### Features
+
+* move to mdx pipeline for topics listing page ([e858418](https://github.com/kad-products/at-proto-mom-test/commit/e85841848e1bdf2fbe4b5ef64a4828b01a932cd5))
+
 ## [1.3.2](https://github.com/kad-products/at-proto-mom-test/compare/v1.3.1...v1.3.2) (2026-11-28)
 
 ### Bug Fixes
