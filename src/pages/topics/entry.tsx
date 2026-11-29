@@ -8,14 +8,14 @@ export default async function Pages__topics__entry({ request }: RequestInfo): Pr
 	const thisEntry = topics.find(entry => entry.slug === slug);
 	if (!thisEntry) {
 		return (
-			<DefaultLayout activeNav="none">
+			<DefaultLayout siteSection="none">
 				<h2>Entry not found</h2>
 				<p>We could not find an entry for the slug: {slug}</p>
 			</DefaultLayout>
 		);
 	}
 	return (
-		<DefaultLayout activeNav="topics">
+		<DefaultLayout siteSection="topics">
 			<h2>{thisEntry.title}</h2>
 			<thisEntry.Content />
 		</DefaultLayout>

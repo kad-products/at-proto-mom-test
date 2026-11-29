@@ -1,7 +1,7 @@
 ---
 title: First Blog Posts
-navLabel: Start Blogging
 order: 2
+date: 2026-11-17
 ---
 
 She’s got a blog! And she’s writing! Hooray! 
@@ -24,6 +24,8 @@ Direct link (show the data raw in the browser)
 
 In an attempt to keep this particular entry from growing quite long we’re gonna wrap it up here with another time for reflection and thoughts from our representative Mom.  
 
-<judy thoughts>
+> Dipping my toe into publishing my writing on my blog is harder than I thought. What should I publish? What should it look like? How long should it be? And, the biggest question of all, who in the world will want to read it????
+>
+> ~ Judy
 
 I can tell you’re at the edge of your seat so come on back for the next entry where we talk about things like interoperability and standard data structures. Ooooohhh!

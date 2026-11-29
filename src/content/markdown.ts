@@ -34,9 +34,9 @@ interface HomeSectionMdxModule {
 	};
 }
 
-interface HomeMdxModule {
+interface GenericContentMdxModule {
 	default: React.ComponentType;
-	// content/home.md has no frontmatter
+	// generic content in the root of the content folder has no frontmatter
 }
 
 // ---------------------------------------------------------------------------
@@ -108,9 +108,9 @@ export const topics: TopicEntry[] = Object.entries(topicsModules)
 // Home sections  (content/home/*.md)
 // ---------------------------------------------------------------------------
 
-const homeSectionModules = import.meta.glob<HomeSectionMdxModule>('../../content/home/*.md', { eager: true });
+const homeCardModules = import.meta.glob<HomeSectionMdxModule>('../../content/home-cards/*.md', { eager: true });
 
-export const homeSections: HomeSectionEntry[] = Object.entries(homeSectionModules)
+export const homeCards: HomeSectionEntry[] = Object.entries(homeCardModules)
 	.map(([path, mod]) => ({
 		slug: slugFromPath(path),
 		Content: mod.default,
@@ -119,13 +119,22 @@ export const homeSections: HomeSectionEntry[] = Object.entries(homeSectionModule
 	.sort((a, b) => a.order - b.order);
 
 // ---------------------------------------------------------------------------
-// Home page  (content/home*.md — just the markdown, no frontmatter)
+// Generic content  (content/*.md — no frontmatter, component only)
 // ---------------------------------------------------------------------------
 
-const homeIntroModules = import.meta.glob<HomeMdxModule>('../../content/home-intro.md', { eager: true });
-// biome-ignore lint/style/noNonNullAssertion: content/home.md is always present in the bundle
-export const HomeIntro: React.ComponentType = Object.values(homeIntroModules)[0]!.default;
+const genericContentModules = import.meta.glob<GenericContentMdxModule>('../../content/*.md', { eager: true });
 
-const homeOutroModules = import.meta.glob<HomeMdxModule>('../../content/home-outro.md', { eager: true });
-// biome-ignore lint/style/noNonNullAssertion: content/home.md is always present in the bundle
-export const HomeOutro: React.ComponentType = Object.values(homeOutroModules)[0]!.default;
+function getComponent(slug: string): React.ComponentType {
+	return genericContentModules[`../../content/${slug}.md`].default;
+}
+
+// Add an entry here whenever a new file is added to content/*.
+// Keys are PascalCase; values reference the slug (filename without extension).
+export const genericContent = {
+	AboutUs: getComponent('about-us'),
+	HomeIntro: getComponent('home-intro'),
+	HomeOutro: getComponent('home-outro'),
+	JourneyHome: getComponent('journey-home'),
+	OurGoal: getComponent('our-goal'),
+	TheTest: getComponent('the-test'),
+};

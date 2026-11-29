@@ -1,13 +1,13 @@
 import { DSCard } from '@/components/design-system';
-import { HomeIntro, HomeOutro, homeSections } from '@/content/markdown';
+import { genericContent, homeCards } from '@/content/markdown';
 import { DefaultLayout } from '@/layouts';
 
 export default async function Pages__root(): Promise<React.JSX.Element> {
 	return (
-		<DefaultLayout activeNav="root">
-			<HomeIntro />
+		<DefaultLayout siteSection="root">
+			<genericContent.HomeIntro />
 			<div className="analogy-options">
-				{homeSections.map(sect => {
+				{homeCards.map(sect => {
 					return (
 						<DSCard key={sect.slug} title={sect.title}>
 							<sect.Content />
@@ -15,7 +15,7 @@ export default async function Pages__root(): Promise<React.JSX.Element> {
 					);
 				})}
 			</div>
-			<HomeOutro />
+			<genericContent.HomeOutro />
 		</DefaultLayout>
 	);
 }

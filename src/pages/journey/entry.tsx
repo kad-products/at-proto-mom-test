@@ -8,15 +8,16 @@ export default async function Pages__journey__entry({ request }: RequestInfo): P
 	const thisEntry = journey.find(entry => entry.slug === slug);
 	if (!thisEntry) {
 		return (
-			<DefaultLayout activeNav="none">
+			<DefaultLayout siteSection="none">
 				<h2>Entry not found</h2>
 				<p>We could not find an entry for the slug: {slug}</p>
 			</DefaultLayout>
 		);
 	}
 	return (
-		<DefaultLayout activeNav="journey">
+		<DefaultLayout siteSection="journey">
 			<nav className="journey-nav">
+				<a href="/journey">Overview</a>
 				{journey.map(entry => {
 					return (
 						<a key={entry.slug} href={`/journey/${entry.slug}/`} className={entry.slug === slug ? 'active' : ''}>

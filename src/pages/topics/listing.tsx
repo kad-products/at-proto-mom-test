@@ -4,7 +4,7 @@ import { DefaultLayout } from '@/layouts';
 
 export default async function Pages__topics__listing(): Promise<React.JSX.Element> {
 	return (
-		<DefaultLayout activeNav="topics">
+		<DefaultLayout siteSection="topics">
 			{topics.map(entry => {
 				return (
 					<KADCard

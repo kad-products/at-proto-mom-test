@@ -1,6 +1,7 @@
 @import "./home.less";
 @import "./journey.less";
 @import "./layout-default.less";
+@import "../pages/journey/journey.less";
 @import "@kad-products/sofrito/styles.css";
 
 body {
