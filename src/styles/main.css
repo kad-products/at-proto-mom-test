@@ -2,12 +2,17 @@
 @import "./journey.less";
 @import "./layout-default.less";
 @import "../pages/journey/journey.less";
+@import "./sofrito.less";
 @import "@kad-products/sofrito/styles.css";
 
 body {
 	padding: 0;
 	margin: 0;
 	background: #f9f9f9;
+}
+
+p {
+	line-height: 1.4;
 }
 
 main {

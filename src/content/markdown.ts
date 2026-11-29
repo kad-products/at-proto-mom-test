@@ -137,4 +137,5 @@ export const genericContent = {
 	JourneyHome: getComponent('journey-home'),
 	OurGoal: getComponent('our-goal'),
 	TheTest: getComponent('the-test'),
+	TopicsHome: getComponent('topics-home'),
 };
