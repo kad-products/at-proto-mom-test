@@ -1,5 +1,5 @@
 ---
-title: Moving house
+title: Moving houses
 order: 1
 ---
 

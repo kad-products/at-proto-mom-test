@@ -1,11 +1,11 @@
 import type { RequestInfo } from 'rwsdk/worker';
+import { topics } from '@/content/markdown';
 import { DefaultLayout } from '@/layouts';
-import { entries } from '@/lib/topics';
 
 export default async function Pages__topics__entry({ request }: RequestInfo): Promise<React.JSX.Element> {
 	const url = new URL(request.url);
 	const slug = url.pathname.split('/')[2];
-	const thisEntry = entries.find(entry => entry.slug === slug);
+	const thisEntry = topics.find(entry => entry.slug === slug);
 	if (!thisEntry) {
 		return (
 			<DefaultLayout activeNav="none">
@@ -17,8 +17,7 @@ export default async function Pages__topics__entry({ request }: RequestInfo): Pr
 	return (
 		<DefaultLayout activeNav="topics">
 			<h2>{thisEntry.title}</h2>
-			{/* biome-ignore lint/security/noDangerouslySetInnerHtml: content from markdown requires this */}
-			<div dangerouslySetInnerHTML={{ __html: thisEntry.content }} />
+			<thisEntry.Content />
 		</DefaultLayout>
 	);
 }
