@@ -71,9 +71,15 @@ export type HomeSectionEntry = {
 // Helpers
 // ---------------------------------------------------------------------------
 
+/** For flat files: slug is the filename without extension. */
 function slugFromPath(path: string): string {
 	const filename = path.split('/').at(-1) ?? path;
 	return filename.replace(/\.mdx?$/, '');
+}
+
+/** For index.md-in-subdirectory files: slug is the directory name. */
+function slugFromDir(path: string): string {
+	return path.split('/').at(-2) ?? slugFromPath(path);
 }
 
 // ---------------------------------------------------------------------------
@@ -91,14 +97,14 @@ export const journey: JourneyEntry[] = Object.entries(journeyModules)
 	.sort((a, b) => a.order - b.order);
 
 // ---------------------------------------------------------------------------
-// Topics  (content/topics/*.md)
+// Topics  (content/topics/<slug>/index.md)
 // ---------------------------------------------------------------------------
 
-const topicsModules = import.meta.glob<TopicMdxModule>('../../content/topics/*.md', { eager: true });
+const topicsModules = import.meta.glob<TopicMdxModule>('../../content/topics/*/index.md', { eager: true });
 
 export const topics: TopicEntry[] = Object.entries(topicsModules)
 	.map(([path, mod]) => ({
-		slug: slugFromPath(path),
+		slug: slugFromDir(path),
 		Content: mod.default,
 		...mod.frontmatter,
 	}))

@@ -22,3 +22,9 @@ main {
 	margin: 0 auto 1rem;
 	background: white;
 }
+
+main img {
+	max-width: 100%;
+	margin: 0 auto;
+	display: block;
+}
