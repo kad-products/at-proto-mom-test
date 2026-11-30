@@ -1,3 +1,9 @@
+## [1.5.2](https://github.com/kad-products/at-proto-mom-test/compare/v1.5.1...v1.5.2) (2026-11-30)
+
+### Bug Fixes
+
+* image paths fixed... maybe ([2adc5b2](https://github.com/kad-products/at-proto-mom-test/commit/2adc5b27e6bdd1ecdec6b3bcc9ae1d5f0e8898a2))
+
 ## [1.5.1](https://github.com/kad-products/at-proto-mom-test/compare/v1.5.0...v1.5.1) (2026-11-30)
 
 ### Bug Fixes
