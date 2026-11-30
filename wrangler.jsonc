@@ -12,9 +12,10 @@
 	"compatibility_date": "2025-08-21",
 	"compatibility_flags": ["nodejs_compat"],
 
-	// Assets configuration
+	// Assets configuration — directory matches Vite's build output for client assets
 	"assets": {
-		"binding": "ASSETS"
+		"binding": "ASSETS",
+		"directory": "dist/client"
 	},
 
 	// Observability settings
