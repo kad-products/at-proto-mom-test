@@ -1,3 +1,9 @@
+## [1.5.1](https://github.com/kad-products/at-proto-mom-test/compare/v1.5.0...v1.5.1) (2026-11-30)
+
+### Bug Fixes
+
+* use wrangler assets dir for serving ([1814ff3](https://github.com/kad-products/at-proto-mom-test/commit/1814ff3f6ccfd4c38ad297b09ea67efa6117d99e))
+
 ## [1.5.0](https://github.com/kad-products/at-proto-mom-test/compare/v1.4.0...v1.5.0) (2026-11-30)
 
 ### Features
