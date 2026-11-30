@@ -1,3 +1,9 @@
+## [1.5.3](https://github.com/kad-products/at-proto-mom-test/compare/v1.5.2...v1.5.3) (2026-11-30)
+
+### Bug Fixes
+
+* checkout lfs for deploy job ([735a1c5](https://github.com/kad-products/at-proto-mom-test/commit/735a1c5218b84eebb0f4e40057ea7afed17cf7dd))
+
 ## [1.5.2](https://github.com/kad-products/at-proto-mom-test/compare/v1.5.1...v1.5.2) (2026-11-30)
 
 ### Bug Fixes
