@@ -1,3 +1,9 @@
+## [1.5.4](https://github.com/kad-products/at-proto-mom-test/compare/v1.5.3...v1.5.4) (2026-11-30)
+
+### Bug Fixes
+
+* remove note from single identity topic post ([d78fffa](https://github.com/kad-products/at-proto-mom-test/commit/d78fffa0aef549e83480420d86dbaf48ec406ffa))
+
 ## [1.5.3](https://github.com/kad-products/at-proto-mom-test/compare/v1.5.2...v1.5.3) (2026-11-30)
 
 ### Bug Fixes
