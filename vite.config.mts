@@ -1,6 +1,5 @@
 import { cloudflare } from '@cloudflare/vite-plugin';
 import mdx from '@mdx-js/rollup';
-import rehypeMdxImportMedia from 'rehype-mdx-import-media';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkGfm from 'remark-gfm';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
@@ -21,7 +20,6 @@ export default defineConfig(({ mode }) => {
 			mdx({
 				include: /\.md$/,
 				remarkPlugins: [remarkGfm, remarkFrontmatter, remarkMdxFrontmatter],
-				rehypePlugins: [rehypeMdxImportMedia],
 			}),
 			cloudflare({
 				viteEnvironment: { name: 'worker' },
