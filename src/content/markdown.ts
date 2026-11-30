@@ -34,9 +34,9 @@ interface HomeSectionMdxModule {
 	};
 }
 
-interface HomeMdxModule {
+interface GenericContentMdxModule {
 	default: React.ComponentType;
-	// content/home.md has no frontmatter
+	// generic content in the root of the content folder has no frontmatter
 }
 
 // ---------------------------------------------------------------------------
@@ -71,9 +71,15 @@ export type HomeSectionEntry = {
 // Helpers
 // ---------------------------------------------------------------------------
 
+/** For flat files: slug is the filename without extension. */
 function slugFromPath(path: string): string {
 	const filename = path.split('/').at(-1) ?? path;
 	return filename.replace(/\.mdx?$/, '');
+}
+
+/** For index.md-in-subdirectory files: slug is the directory name. */
+function slugFromDir(path: string): string {
+	return path.split('/').at(-2) ?? slugFromPath(path);
 }
 
 // ---------------------------------------------------------------------------
@@ -91,14 +97,14 @@ export const journey: JourneyEntry[] = Object.entries(journeyModules)
 	.sort((a, b) => a.order - b.order);
 
 // ---------------------------------------------------------------------------
-// Topics  (content/topics/*.md)
+// Topics  (content/topics/<slug>/index.md)
 // ---------------------------------------------------------------------------
 
-const topicsModules = import.meta.glob<TopicMdxModule>('../../content/topics/*.md', { eager: true });
+const topicsModules = import.meta.glob<TopicMdxModule>('../../content/topics/*/index.md', { eager: true });
 
 export const topics: TopicEntry[] = Object.entries(topicsModules)
 	.map(([path, mod]) => ({
-		slug: slugFromPath(path),
+		slug: slugFromDir(path),
 		Content: mod.default,
 		...mod.frontmatter,
 	}))
@@ -108,9 +114,9 @@ export const topics: TopicEntry[] = Object.entries(topicsModules)
 // Home sections  (content/home/*.md)
 // ---------------------------------------------------------------------------
 
-const homeSectionModules = import.meta.glob<HomeSectionMdxModule>('../../content/home/*.md', { eager: true });
+const homeCardModules = import.meta.glob<HomeSectionMdxModule>('../../content/home-cards/*.md', { eager: true });
 
-export const homeSections: HomeSectionEntry[] = Object.entries(homeSectionModules)
+export const homeCards: HomeSectionEntry[] = Object.entries(homeCardModules)
 	.map(([path, mod]) => ({
 		slug: slugFromPath(path),
 		Content: mod.default,
@@ -119,13 +125,23 @@ export const homeSections: HomeSectionEntry[] = Object.entries(homeSectionModule
 	.sort((a, b) => a.order - b.order);
 
 // ---------------------------------------------------------------------------
-// Home page  (content/home*.md — just the markdown, no frontmatter)
+// Generic content  (content/*.md — no frontmatter, component only)
 // ---------------------------------------------------------------------------
 
-const homeIntroModules = import.meta.glob<HomeMdxModule>('../../content/home-intro.md', { eager: true });
-// biome-ignore lint/style/noNonNullAssertion: content/home.md is always present in the bundle
-export const HomeIntro: React.ComponentType = Object.values(homeIntroModules)[0]!.default;
+const genericContentModules = import.meta.glob<GenericContentMdxModule>('../../content/*.md', { eager: true });
 
-const homeOutroModules = import.meta.glob<HomeMdxModule>('../../content/home-outro.md', { eager: true });
-// biome-ignore lint/style/noNonNullAssertion: content/home.md is always present in the bundle
-export const HomeOutro: React.ComponentType = Object.values(homeOutroModules)[0]!.default;
+function getComponent(slug: string): React.ComponentType {
+	return genericContentModules[`../../content/${slug}.md`].default;
+}
+
+// Add an entry here whenever a new file is added to content/*.
+// Keys are PascalCase; values reference the slug (filename without extension).
+export const genericContent = {
+	AboutUs: getComponent('about-us'),
+	HomeIntro: getComponent('home-intro'),
+	HomeOutro: getComponent('home-outro'),
+	JourneyHome: getComponent('journey-home'),
+	OurGoal: getComponent('our-goal'),
+	TheTest: getComponent('the-test'),
+	TopicsHome: getComponent('topics-home'),
+};
