@@ -1,3 +1,31 @@
+## [1.4.0](https://github.com/kad-products/at-proto-mom-test/compare/v1.3.2...v1.4.0) (2026-11-28)
+
+### Features
+
+* move to mdx pipeline for topics listing page ([e858418](https://github.com/kad-products/at-proto-mom-test/commit/e85841848e1bdf2fbe4b5ef64a4828b01a932cd5))
+
+## [1.3.2](https://github.com/kad-products/at-proto-mom-test/compare/v1.3.1...v1.3.2) (2026-11-28)
+
+### Bug Fixes
+
+* homepage better cards on mobile ([db11862](https://github.com/kad-products/at-proto-mom-test/commit/db11862657a7ab7c7e9d275f3435c3d5dd4be683))
+
+## [1.3.1](https://github.com/kad-products/at-proto-mom-test/compare/v1.3.0...v1.3.1) (2026-11-28)
+
+### Bug Fixes
+
+* more styling tweaks ([5f0f32a](https://github.com/kad-products/at-proto-mom-test/commit/5f0f32a152a44bde6ca7a97eb013a41845cfb524))
+
+## [1.3.0](https://github.com/kad-products/at-proto-mom-test/compare/v1.2.0...v1.3.0) (2026-11-28)
+
+### Features
+
+* better homepage content and styling ([ef632e4](https://github.com/kad-products/at-proto-mom-test/commit/ef632e491dd5d45c0be560e7c540be4436030469))
+
+### Bug Fixes
+
+* better homepage nav label ([2e4167c](https://github.com/kad-products/at-proto-mom-test/commit/2e4167c0ff91ebe7a3374830b59a00451476895e))
+
 ## [1.2.0](https://github.com/kad-products/at-proto-mom-test/compare/v1.1.1...v1.2.0) (2026-10-11)
 
 ### Features
