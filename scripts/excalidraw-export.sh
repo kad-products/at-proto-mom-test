@@ -15,7 +15,11 @@ for CANDIDATE in \
 done
 
 while IFS= read -r FILE; do
-  OUT="${FILE%.excalidraw}.png"
+  # Mirror the content/ path under public/ — e.g.
+  # content/topics/single-identity/foo.excalidraw → public/topics/single-identity/foo.png
+  OUT="public/${FILE#content/}"
+  OUT="${OUT%.excalidraw}.png"
+  mkdir -p "$(dirname "$OUT")"
   if [ -f "$OUT" ] && [ "$OUT" -nt "$FILE" ]; then
     echo "Skipping $FILE (up to date)"
     continue
