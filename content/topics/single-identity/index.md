@@ -4,10 +4,6 @@ short: You're just always you... everywhere.
 order: 1
 ---
 
-#####
-REPHRASE ALL OF THIS TO FOCUS ON IDENTITY ONLY, LEAVE DATA FOR LATER
-#####
-
 ### Dr Seuss to the rescue
 
 "A person is a person no matter how small" -- Dr. Seuss
