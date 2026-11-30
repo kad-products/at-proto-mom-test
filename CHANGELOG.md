@@ -1,3 +1,15 @@
+## [1.5.0](https://github.com/kad-products/at-proto-mom-test/compare/v1.4.0...v1.5.0) (2026-11-30)
+
+### Features
+
+* better topics homepage content ([e3a15e1](https://github.com/kad-products/at-proto-mom-test/commit/e3a15e133355e4036a9808b97fb2b3475f1bea59))
+* move to all MDX pipeline content ([76f58d8](https://github.com/kad-products/at-proto-mom-test/commit/76f58d8f803d345e3aff13c4f9460ae8bf9671f9))
+* single identity topic post ([e91b81e](https://github.com/kad-products/at-proto-mom-test/commit/e91b81ee16055af2f51cd4df852420baeab78b29))
+
+### Bug Fixes
+
+* move away from the hacky markdown parsing entirely ([2e46e8d](https://github.com/kad-products/at-proto-mom-test/commit/2e46e8ddf532f33000dedd2471b2d831e28235ac))
+
 ## [1.4.0](https://github.com/kad-products/at-proto-mom-test/compare/v1.3.2...v1.4.0) (2026-11-28)
 
 ### Features
